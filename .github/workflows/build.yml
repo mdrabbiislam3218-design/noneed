@@ -20,6 +20,7 @@ jobs:
         working-directory: app
         run: |
           npm install --no-audit --no-fund
+          npm install react-is@^19 --no-audit --no-fund
           npm run build
       - name: Upload public_html package
         uses: actions/upload-artifact@v4
