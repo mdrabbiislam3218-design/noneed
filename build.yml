@@ -1,0 +1,29 @@
+name: Build
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unpack project
+        run: |
+          mkdir app
+          unzip -q code.zip -d app
+          unzip -q aistudio.zip -d app/public
+          unzip -q products.zip -d app/public
+      - name: Build
+        working-directory: app
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+      - name: Upload public_html package
+        uses: actions/upload-artifact@v4
+        with:
+          name: netzen-public_html
+          path: app/dist/
+          include-hidden-files: true
